@@ -1,0 +1,21 @@
+{
+  "title": "radar-hr-cnn: Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN",
+  "upload_type": "software",
+  "description": "Code for preprocessing, classical baseline estimators, training (10-fold subject-wise cross-validation), evaluation, ablations and figures of the manuscript 'Robust contactless heart-rate estimation from 24 GHz continuous-wave radar during postural and respiratory maneuvers using a compact multi-channel convolutional network with label-distribution learning', together with the out-of-fold predictions underlying all reported results. The radar dataset itself is not included; it is available at https://doi.org/10.6084/m9.figshare.12186516.",
+  "creators": [
+    {
+      "name": "Abdukarimov, Sherali",
+      "affiliation": "Department of Biomedical Engineering and Intelligent Electronic Systems, Tashkent State Technical University named after Islam Karimov, Tashkent, Uzbekistan"
+    }
+  ],
+  "license": "MIT",
+  "keywords": ["Doppler radar", "contactless vital signs", "heart rate", "deep learning", "label distribution learning", "tilt test"],
+  "related_identifiers": [
+    {
+      "identifier": "10.6084/m9.figshare.12186516",
+      "relation": "requires",
+      "scheme": "doi",
+      "resource_type": "dataset"
+    }
+  ]
+}
