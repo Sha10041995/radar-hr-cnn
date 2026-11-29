@@ -1,5 +1,7 @@
 # Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665252.svg)](https://doi.org/10.5281/zenodo.24665252)
+
 Code accompanying the manuscript
 
 > S. Abdukarimov, *Robust contactless heart-rate estimation from 24 GHz continuous-wave radar during postural and respiratory maneuvers using a compact multi-channel convolutional network with label-distribution learning*, submitted to Biomedical Signal Processing and Control.
@@ -75,4 +77,6 @@ Code: MIT License (see `LICENSE`). The dataset is distributed by its authors und
 
 ## Citation
 
-If you use this code, please cite the paper (citation will be updated after publication) and the dataset publication.
+If you use this code, please cite the paper (citation will be updated after publication), the dataset publication, and this software:
+
+S. Abdukarimov, *radar-hr-cnn: Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN* (v1.0.0), Zenodo, 2026. https://doi.org/10.5281/zenodo.24665252
