@@ -1,0 +1,8 @@
+# Install PyTorch for your platform first: https://pytorch.org
+# Versions used for the paper: torch 2.15, numpy 2.5.5, scipy 1.18.1, pandas 3.1.1, matplotlib 3.11.2
+torch>=2.0
+numpy>=1.24
+scipy>=1.10
+pandas>=2.0
+matplotlib>=3.7
+h5py>=3.8  # only needed by inspect_data.py for MATLAB v7.3 files

@@ -1,0 +1,13 @@
+{
+ "channels": "0,1,2",
+ "folds": 10,
+ "epochs": 30,
+ "bs": 256,
+ "lr": 0.003,
+ "width": 32,
+ "seed": 0,
+ "tag": "ctrl_shuffled",
+ "shuffle_labels": true,
+ "max_folds": 3,
+ "params": 390701
+}

@@ -1,0 +1,15 @@
+# dataset (download from figshare, see README)
+data/
+# per-fold checkpoints and logs
+results/folds_*/
+results/log_*.txt
+results/err_*.txt
+results/*.png
+results/*.pdf
+results/ablations_done.txt
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/

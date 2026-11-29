@@ -1,0 +1,13 @@
+{
+ "channels": "0,1",
+ "folds": 10,
+ "epochs": 30,
+ "bs": 256,
+ "lr": 0.003,
+ "width": 32,
+ "seed": 0,
+ "tag": "abl_pulse_hs",
+ "shuffle_labels": false,
+ "max_folds": 0,
+ "params": 390477
+}
