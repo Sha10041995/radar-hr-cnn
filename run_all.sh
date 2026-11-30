@@ -14,5 +14,5 @@ python train.py --channels 0,1 --tag abl_pulse_hs
 python analysis_extra.py
 python make_tables.py
 python stats_cost.py
-python fig_pipeline.py
-python fig_example.py cnn_all
+python fig_paper.py cnn_all
+python fig_graphical_abstract.py cnn_all

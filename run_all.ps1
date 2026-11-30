@@ -14,8 +14,8 @@ $steps = @(
   @("analysis_extra.py"),
   @("make_tables.py"),
   @("stats_cost.py"),
-  @("fig_pipeline.py"),
-  @("fig_example.py", "cnn_all")
+  @("fig_paper.py", "cnn_all"),
+  @("fig_graphical_abstract.py", "cnn_all")
 )
 foreach ($s in $steps) {
   Write-Host ">> python $($s -join ' ')"

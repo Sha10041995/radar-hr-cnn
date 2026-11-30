@@ -79,3 +79,29 @@ for tag in ("abl_disp", "abl_pulse", "abl_hs", "abl_pulse_hs"):
     u, b = per_subject(tag)
     assert (u == u0).all()
     print(f"  {tag:13s} median {np.median(b):.2f} vs {np.median(full):.2f}  p = {wilcoxon(full, b).pvalue:.2e}")
+
+# ---------------------------------------------------------------- per-subject error vs sex, age and BMI (exploratory)
+xlsx = ROOT / "data" / "raw" / "additional_data.xlsx"
+if not xlsx.exists():
+    print("\nDemographics: data/raw/additional_data.xlsx not found (download the dataset first)")
+else:
+    import pandas as pd
+    from scipy.stats import mannwhitneyu
+
+    demo = pd.read_excel(xlsx, sheet_name="Subject overview", header=1)
+    demo = demo.set_index(demo["ID"].astype(str).str.strip())
+    fus = np.nanmedian(np.stack([r["hr_fft"], r["hr_acf"], r["hr_hs"]]), axis=0)
+    subj = np.unique(r["subject"])
+    m_net = np.array([np.mean(np.abs(r["pred"] - r["y"])[r["subject"] == k]) for k in subj])
+    m_fus = np.array([np.nanmean(np.abs(fus - r["y"])[r["subject"] == k]) for k in subj])
+    d = demo.loc[subj]
+    sex = d["Sex"].astype(str).str.strip().str.upper().to_numpy()
+    q = lambda v: f"{np.median(v):.2f} [{np.percentile(v, 25):.2f}-{np.percentile(v, 75):.2f}]"
+    print("\nPer-subject MAE vs demographics (exploratory, uncorrected)")
+    for name, v in (("network", m_net), ("median fusion", m_fus)):
+        f, mm = v[sex == "F"], v[sex == "M"]
+        print(f"  {name:13s} F (n={len(f)}) {q(f)} vs M (n={len(mm)}) {q(mm)}  Mann-Whitney p = "
+              f"{mannwhitneyu(f, mm).pvalue:.3f}")
+    for col in ("Age", "BMI"):
+        rho, pv = spearmanr(d[col].astype(float), m_net)
+        print(f"  network vs {col}: Spearman rho = {rho:.2f}, p = {pv:.2f}")

@@ -1,6 +1,6 @@
 # Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665252.svg)](https://doi.org/10.5281/zenodo.24665252)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24665251.svg)](https://doi.org/10.5281/zenodo.24665251)
 
 Code accompanying the manuscript
 
@@ -44,17 +44,18 @@ cd src
 python test_dsp_synthetic.py                 # sanity check of I/Q correction and demodulation on synthetic data
 python build_windows.py ../data/extracted    # preprocessing -> data/windows/*.npz (classical estimates included)
 python train.py --tag cnn_all                # proposed model, 10-fold subject-wise CV (~15 min on a laptop GPU)
-python evaluate.py cnn_all                   # Table 1 metrics, Wilcoxon tests, Figs. 2-3
+python evaluate.py cnn_all                   # Table 1 metrics, Wilcoxon tests, quick-look figures
 python train.py --tag ctrl_shuffled --shuffle-labels --max-folds 3   # label-shuffling control
 python train.py --channels 2   --tag abl_disp                        # channel ablations (Table 3)
 python train.py --channels 0   --tag abl_pulse
 python train.py --channels 1   --tag abl_hs
 python train.py --channels 0,1 --tag abl_pulse_hs
-python analysis_extra.py                     # time-shift test, confidence/coverage, TiltUp statistics, ablation tests
+python analysis_extra.py                     # time-shift test, confidence/coverage, TiltUp statistics, ablation tests,
+                                             # per-subject error vs sex, age and BMI (needs data/raw/additional_data.xlsx)
 python make_tables.py                        # Tables 1-3 (incl. respiration) -> results/tables.json
 python stats_cost.py                         # dataset statistics, parameters, MACs, CPU latency
-python fig_pipeline.py                       # Fig. 1
-python fig_example.py cnn_all                # Fig. 4
+python fig_paper.py cnn_all                  # journal figures -> results/figures/Figure_1..4 (.pdf, 600 dpi .png)
+python fig_graphical_abstract.py cnn_all     # graphical abstract -> results/figures/Graphical_abstract.*
 ```
 
 `run_all.sh` (Linux/macOS) and `run_all.ps1` (Windows) run the whole sequence. Training saves one checkpoint file per fold in `results/folds_<tag>/` and resumes from it when restarted.
@@ -79,4 +80,4 @@ Code: MIT License (see `LICENSE`). The dataset is distributed by its authors und
 
 If you use this code, please cite the paper (citation will be updated after publication), the dataset publication, and this software:
 
-S. Abdukarimov, *radar-hr-cnn: Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN* (v1.0.0), Zenodo, 2026. https://doi.org/10.5281/zenodo.24665252
+S. Abdukarimov, *radar-hr-cnn: Contactless heart-rate estimation from 24 GHz CW radar with a compact CNN*, Zenodo, 2026. https://doi.org/10.5281/zenodo.24665251 (this DOI always resolves to the latest version; the version used in the paper is v1.1.0)
